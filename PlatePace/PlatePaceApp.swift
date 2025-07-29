@@ -17,6 +17,6 @@ struct PlatePaceApp: App {
             ContentView()
                 .environmentObject(settings)
         }
-        .modelContainer(for: Record.self)
+        .modelContainer(for: [Record.self, ChewingMode.self])
     }
 }

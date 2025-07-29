@@ -74,11 +74,11 @@ struct ChewingView: View {
                 .frame(width: 5, height: 5)
             
             Text("total eating time:")
-                .font(.system(size: 25, design: .monospaced))
+                .font(.system(size: 35, design: .rounded))
                 .foregroundColor(.black)
             
             Text(formatTime(timeElapsed))
-                .font(.system(size: 35, design: .monospaced))
+                .font(.system(size: 45, design: .rounded))
                 .foregroundColor(.black)
             
             HStack(spacing: 40) {

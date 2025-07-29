@@ -6,31 +6,66 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ModePage: View {
-    @State private var modes: [String] = ["Salad", "Pasta", "Rice", "Pizza"]
-    @State private var modeToAdd = ""
+    @Environment(\.modelContext) private var context
+    @Query var modes: [ChewingMode]
+    @EnvironmentObject var settings: ChewingParameters
     
+    @Binding var selectedModeName: String?
+    @Binding var selectedTab: Int
+        
     var body: some View {
-        VStack {
-            List {
-                ForEach(modes, id: \.description) { mode in
-                    Text(mode)
+        NavigationView {
+            VStack {
+                List {
+                    ForEach(modes, id: \.self) { mode in
+                        Button {
+                            settings.numberOfChews = mode.numberOfChews
+                            settings.chewSpeed = mode.chewSpeed
+                            settings.intervalBetweenBites = mode.intervalBetweenBites
+                            selectedModeName = mode.name
+                            selectedTab = 0
+                        } label: {
+                            VStack(alignment: .leading) {
+                                Text(mode.name).bold()
+                                Text("Chews: \(mode.numberOfChews), Speed: \(mode.chewSpeed), Interval: \(mode.intervalBetweenBites)s")
+                                    .font(.caption)
+                                    .foregroundColor(.gray)
+                            }
+                        }
+                    }
+                    .onDelete(perform: deleteModes)
                 }
+                .padding()
+                .navigationTitle("Modes")
             }
-            
-            TextField("Add Mode", text: $modeToAdd)
-            .onSubmit {
-                if !modeToAdd.isEmpty {
-                    modes.append(modeToAdd)
-                    modeToAdd = ""
-                }
+            .toolbar {
+                EditButton()
             }
         }
-        .padding()
+    }
+    
+    private func deleteModes(at offsets: IndexSet) {
+        for index in offsets {
+            let mode = modes[index]
+            context.delete(mode)
+        }
     }
 }
 
 #Preview {
-    ModePage()
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let container = try! ModelContainer(for: ChewingMode.self, configurations: config)
+    
+    let testMode = ChewingMode(name: "Test Mode", numberOfChews: 20, chewSpeed: 20, intervalBetweenBites: 5)
+    container.mainContext.insert(testMode)
+    
+    return ModePage(
+        selectedModeName: .constant(nil),
+        selectedTab: .constant(0)
+    )
+    .modelContainer(container)
+    .environmentObject(ChewingParameters())
 }
