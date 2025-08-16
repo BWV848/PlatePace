@@ -36,7 +36,7 @@ struct ContentView: View {
                         showingFoodInput = true
                         currentRequestType = .rhythmRecommendation
                     }
-                    .padding()
+//                    .padding()
                     .buttonStyle(.bordered)
 
                     Button("AI Eating Time Estimator") {
@@ -78,15 +78,16 @@ struct ContentView: View {
                     Button("Save as Mode") {
                         showingSaveSheet = true
                     }
-                    .padding()
+//                    .padding()
                     .buttonStyle(.borderedProminent)
                     
                     NavigationLink(destination: ChewingView().environmentObject(settings)) {
                         Text("Start Chewing")
                     }
+                    .padding()
                     .buttonStyle(.borderedProminent)
                 }
-                .navigationTitle("Chewing Setup")
+//                .navigationTitle("Chewing Setup")
                 .sheet(isPresented: $showingSaveSheet) {
                     VStack(spacing: 16) {
                         Text("Save as Mode")

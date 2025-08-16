@@ -18,7 +18,7 @@ struct PickView: View {
                 .padding()
 
             Picker(name, selection: $value) {
-                ForEach(1...20, id: \.self) { count in
+                ForEach(1...50, id: \.self) { count in
                     Text("\(count)").tag(count)
                 }
             }

@@ -38,7 +38,7 @@ struct FoodInputView: View {
     var body: some View {
         Form {
             Section(header: Text("Food Details")) {
-                TextField("Food Type (e.g. PizzaMM, Chicken Wings)", text: $foodType)
+                TextField("Food Type", text: $foodType)
                 
                 Picker("Meal Size", selection: $mealSize) {
                     ForEach(mealSizes, id: \.self) { size in
@@ -74,9 +74,9 @@ struct FoodInputView: View {
 
                         - Use user physical data (height, weight, sex, birthDate) and food properties (type, size, texture)
                         - Recommend chewing parameters:
-                          - numberOfChews: number of chews per bite
-                          - chewSpeed: the higher the speed level, the shorter the animation duration
-                          - intervalBetweenBites: pause duration between bites (in seconds)
+                          - numberOfChews: number of chews per bite.
+                          - chewSpeed: the higher the speed level, the faster the user eats. Normal speed is 10.
+                          - intervalBetweenBites: pause duration between bites (in seconds).Normal interval is 5.
 
                         JSON input:
                         \(jsonString)
@@ -130,7 +130,8 @@ struct FoodInputView: View {
                                     showError = true
                                 }
                             case .failure(let error):
-                                aiResponse = "Failed to get response: \(error.localizedDescription)"
+//                                aiResponse = "Failed to get response: \(error.localizedDescription)"
+                                aiResponse = "Oops! We couldn’t connect to the AI. Please check your internet and try again. \(error.localizedDescription)"
                                 showError = true
                             }
                         }
