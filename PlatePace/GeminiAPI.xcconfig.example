@@ -1,0 +1,11 @@
+//
+//  GeminiAPI.xcconfig.example
+//  PlatePace
+//
+//  Created by leuco on 2025/11/4.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+
+GGEMINI_API_KEY = YOUR_API_KEY_HERE

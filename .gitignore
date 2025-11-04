@@ -1,0 +1,20 @@
+# Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcuserdata
+
+# Swift Package Manager
+.swiftpm/
+Package.resolved
+
+# API Keys or sensitive files
+*.xcconfig
+!*.xcconfig.example
+
+# Logs
+*.log
+
+# Personal
+.idea/
+*.swp

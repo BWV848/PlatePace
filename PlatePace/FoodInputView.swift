@@ -187,9 +187,8 @@ struct FoodInputView: View {
     }
 
     func sendToGemini(prompt: String, completion: @escaping (Result<String, Error>) -> Void) {
-        let apiKey = "AIzaSyBF6pr6I0EJvGcpcDd9SUskMKtj-sA7XAs"
+        let apiKey = ProcessInfo.processInfo.environment["GEMINI_API_KEY"] ?? ""
         let url = URL(string: "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=\(apiKey)")!
-        
         let requestBody: [String: Any] = [
             "contents": [
                 [
