@@ -4,8 +4,7 @@ PlatePace is a locally run iOS application built with SwiftUI, using SwiftData f
 Installation:
 1. Make sure that you have a Mac with Xcode installed. This app was developed and tested on macOS Sequoia 15.6 using Xcode 16.4. I would recommend the same or a newer version to ensure compatibility. 
 Please note that if Xcode is not already installed, the initial setup may require more than 10 GB of disk space. While the current version is intended for development and testing, I hope upcoming versions will be optimized for lightweight deployment on iPhone devices.
-2. Download PlatePace as a zip file from the Git Depository listed above and extract it. (The link to this repository can also be found in section 11. Bibliography).
-from the Git repository linked above, then extract the contents. A reference to this repository is also included in Section 11 (Bibliography).
+2. Download PlatePace as a zip file from the Git Depository listed above and extract it.
 3. Open Xcode. Choose file and select the .xcodeproj file in the project folder.
 4. Make sure the target device is set to a simulator (e.g., iPhone 16). The app was tested using iPhone 16 Pro - iOS 18.5 simulator.
 5. An internet connection is required for AI-related features. 
